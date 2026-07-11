@@ -200,6 +200,10 @@ section:has(#tarea-list) h3 {
   background-color: #ffffff;
 }
 
+#tarea-list li.completada {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
 /* ==========================================
    FOOTER
    ========================================== */

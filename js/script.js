@@ -56,11 +56,19 @@ function actualizarListaTareas() {
 
     tareas.forEach(tarea => {
         const li = document.createElement('li');
+        if(tarea.completada) {
+            li.classList.add('completada');
+        }
+        
         li.innerHTML = `
             <span>${tarea.nombre}</span>
             <span class="prioridad ${tarea.prioridad}">${tarea.prioridad}</span>
             <span>${tarea.fecha}</span>
         `;
+        li.addEventListener('dblclick', function() {
+            tarea.completada = !tarea.completada;
+            actualizarListaTareas();
+        });
         lista.appendChild(li);
     });
 
@@ -77,4 +85,4 @@ function actualizarListaTareas() {
     }
 }
 
-actualizarListaTareas();
+// actualizarListaTareas();

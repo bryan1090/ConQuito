@@ -11,15 +11,16 @@
     </header>
     <main>
         <section>
-            <form id="tarea-form">
-                <input type="text" id="tarea-input" placeholder="Nombre de tarea" required>
-                <div id="mensaje" class="error"></div>
+            <form id="tarea-form" novalidate>
+                <input type="text" id="tarea-input" placeholder="Nombre de tarea">
                 <select id="prioridad">
+                    <option value="">Seleccione una prioridad</option>
                     <option value="baja">Baja</option>
                     <option value="media">Media</option>
                     <option value="alta">Alta</option>
                 </select>
-                <input type="date" id="fecha" required>
+                <input type="date" id="fecha">
+                <div id="mensaje" class="error" aria-live="polite"></div>
                 <button type="submit">Agregar</button>
             </form>
         </section>
