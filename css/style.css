@@ -1,0 +1,218 @@
+/* ==========================================
+   VARIABLES Y CONFIGURACIÓN GENERAL (WARM BEIGE)
+   ========================================== */
+:root {
+  --bg-color: #f5f2eb;          /* Fondo beige claro suave */
+  --card-bg: #ffffff;          /* Tarjetas en blanco cálido para contraste */
+  --accent-color: #c87d55;      /* Terracota/Arcilla para botones y destacados */
+  --accent-hover: #b36b44;      /* Terracota un poco más oscuro al pasar el cursor */
+  --text-primary: #38322e;      /* Marrón muy oscuro / carbón cálido (evita el negro puro) */
+  --text-secondary: #786f68;    /* Gris/Marrón neutro para etiquetas secundarias */
+  --border-color: #e6e0d3;      /* Borde sutil beige */
+  --input-bg: #faf8f5;          /* Fondo para los campos de texto */
+  --radius: 12px;
+  --shadow: 0 8px 20px rgba(74, 62, 52, 0.06);
+  --transition: all 0.25s ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1rem;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   HEADER Y ESTRUCTURA PRINCIPAL
+   ========================================== */
+header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+section {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+/* ==========================================
+   FORMULARIO DE TAREAS
+   ========================================== */
+#tarea-form {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 0.75rem;
+}
+
+#tarea-input {
+  grid-column: 1 / -1;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: calc(var(--radius) - 4px);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+#mensaje {
+  grid-column: 1 / -1;
+  min-height: 1.25rem;
+  color: #b42318;
+  font-size: 0.9rem;
+  display: none;
+}
+
+#mensaje.visible {
+  display: block;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border-color: var(--accent-color);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(200, 125, 85, 0.15);
+}
+
+button[type="submit"] {
+  grid-column: 1 / -1;
+  padding: 0.85rem 1.5rem;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border: none;
+  border-radius: calc(var(--radius) - 4px);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button[type="submit"]:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   SECCIÓN RESUMEN
+   ========================================== */
+section:has(#total-tareas) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
+
+section:has(#total-tareas) h3 {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+}
+
+section:has(#total-tareas) p {
+  background-color: var(--input-bg);
+  padding: 0.75rem;
+  border-radius: calc(var(--radius) - 4px);
+  border: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+section:has(#total-tareas) span {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+/* ==========================================
+   LISTA DE TAREAS
+   ========================================== */
+section:has(#tarea-list) h3 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+#tarea-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Estilo para los elementos agregados dinámicamente */
+#tarea-list li {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: calc(var(--radius) - 4px);
+  padding: 0.85rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+}
+
+#tarea-list li:hover {
+  border-color: var(--accent-color);
+  background-color: #ffffff;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Adaptación para móviles */
+@media (max-width: 480px) {
+  #tarea-form {
+    grid-template-columns: 1fr;
+  }
+}
