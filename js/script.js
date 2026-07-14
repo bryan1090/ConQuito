@@ -85,4 +85,3 @@ function actualizarListaTareas() {
     }
 }
 
-// actualizarListaTareas();

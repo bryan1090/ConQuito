@@ -97,7 +97,7 @@ select {
   min-height: 1.25rem;
   color: #b42318;
   font-size: 0.9rem;
-  display: none;
+  /* display: none; */
 }
 
 #mensaje.visible {
