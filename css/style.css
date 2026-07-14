@@ -103,7 +103,180 @@ select {
 #mensaje.visible {
   display: block;
 }
+.weather-gadget {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: min(280px, calc(100vw - 2rem));
+  background: linear-gradient(135deg, #234a8f 0%, #4f7bc7 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 20px 45px rgba(14, 31, 69, 0.25);
+  z-index: 1000;
+  cursor: grab;
+  overflow: hidden;
+}
 
+.weather-gadget::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22), transparent);
+  pointer-events: none;
+}
+
+.weather-gadget.dragging {
+  cursor: grabbing;
+}
+
+.weather-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.weather-refresh {
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+  border-radius: 999px;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.weather-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.weather-message {
+  display: none;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+.weather-message.visible {
+  display: block;
+}
+
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.weather-main {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.weather-temp {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.weather-unit {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 0.2rem;
+}
+
+.weather-meta p {
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+.phrase-gadget {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  width: min(300px, calc(100vw - 2rem));
+  background: linear-gradient(135deg, #fef7ed 0%, #f2e8d5 100%);
+  color: #5d4633;
+  border: 1px solid rgba(153, 110, 76, 0.24);
+  border-radius: 18px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 16px 35px rgba(111, 79, 52, 0.16);
+  z-index: 999;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.phrase-gadget.dragging {
+  cursor: grabbing;
+}
+
+.phrase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: #8a5e3a;
+}
+
+.phrase-refresh {
+  border: none;
+  background: rgba(141, 99, 64, 0.15);
+  color: inherit;
+  border-radius: 999px;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.phrase-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.phrase-message {
+  display: none;
+  font-size: 0.95rem;
+  color: #7a5b3e;
+}
+
+.phrase-message.visible {
+  display: block;
+}
+
+.phrase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-style: italic;
+}
+
+.phrase-text {
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.phrase-author {
+  font-size: 0.84rem;
+  color: #8d6f52;
+  text-align: right;
+}
 input[type="text"]:focus,
 input[type="date"]:focus,
 select:focus {

@@ -35,11 +35,33 @@
             <ul id="tarea-list"></ul>
         </section>
     </main>       
+    <div id="clima-widget" class="weather-gadget" aria-live="polite">
+        <div class="weather-header">
+            <span>Clima</span>
+            <button type="button" id="btnClima" class="weather-refresh">↻</button>
+        </div>
+        <div id="clima-contenido" class="weather-content">
+            <p id="mensaje-clima" class="weather-message">Cargando clima...</p>
+        </div>
+    </div>
+
+<div id="frase-widget" class="phrase-gadget" aria-live="polite">
+        <div class="phrase-header">
+            <span>Frase del día</span>
+            <button type="button" id="btnFrase" class="phrase-refresh">↻</button>
+        </div>
+        <div id="frase-contenido" class="phrase-content">
+            <p id="mensaje-frase" class="phrase-message">Cargando frase...</p>
+        </div>
+    </div>
+
     <footer>
         <p>&copy; 2026 Lista de Tareas. Todos los derechos reservados.
             Desarrolado por Bryan para Conquito
         </p>
     </footer> 
     <script src="js/script.js" defer></script>
+    <script src="js/clima.js" defer></script>
+    <script src="js/frases.js" defer></script>
 </body>
 </html>
